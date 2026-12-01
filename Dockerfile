@@ -46,4 +46,6 @@ ENV PORT=10000
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "set -e; php artisan storage:link || true; php artisan migrate --force; php artisan queue:work --tries=1 --timeout=300 & (while true; do php artisan schedule:run --no-interaction; sleep 1; done) & exec apache2-foreground"]
+
+CMD ["sh", "-c", "set -e; php artisan storage:link || true; php artisan migrate --force; php artisan queue:work --tries=1 --timeout=300 & php artisan schedule:work & exec apache2-foreground"]
+
