@@ -14,6 +14,7 @@
             <li>switch to another tab, app or window, or minimise the browser</li>
             <li>exit full screen (Esc, swipe or back gesture)</li>
             <li>go back, refresh or close this page, or open another page</li>
+            <li><b>take a screenshot</b>, or print or save the exam page</li>
             <li>let the screen turn off or lock</li>
             <li><b>turn off mobile data or Wi-Fi</b> (cancelled at once)</li>
             <li><b>stay without a working connection for {{ config('quizora.connection_timeout_seconds') }} seconds</b></li>
