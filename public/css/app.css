@@ -578,7 +578,15 @@ a.class-card:hover .cc-top { background-position: 36px 0; }
 .option.checked .key, .option:has(input:checked) .key { background: var(--text); color: var(--bg); animation: bubble .35s var(--spring); }
 .q-nav { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .save-state { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: .35rem; }
-.no-copy { -webkit-user-select: none; user-select: none; }
+.no-copy { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* If a student prints or "saves as PDF" the exam, show nothing usable. */
+@media print {
+  body.exam-mode * { visibility: hidden !important; }
+  body.exam-mode::before {
+    content: "Printing the exam is not allowed."; visibility: visible !important;
+    display: block; padding: 2rem; font-size: 1.25rem; text-align: center;
+  }
+}
 @media (max-width: 960px) {
   .take-wrap { grid-template-columns: minmax(0, 1fr); }
   .take-side { position: static; order: -1; }

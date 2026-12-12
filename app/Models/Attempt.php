@@ -32,6 +32,7 @@ class Attempt extends Model
         'reopened' => 'Opened the exam again (refresh, reopen, another tab or another device)',
         'other_page' => 'Opened another page of the portal during the exam',
         'connection_lost' => 'Lost the internet connection during the exam (mobile data or Wi-Fi off, or no network)',
+        'screenshot' => 'Tried to take a screenshot or print the exam',
     ];
 
     public $timestamps = false;

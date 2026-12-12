@@ -18,7 +18,7 @@ use Illuminate\Validation\Rule;
 class AttemptController extends Controller
 {
     /** Reasons the exam page itself may report. */
-    private const CLIENT_REASONS = ['tab_hidden', 'focus_lost', 'fullscreen_exit', 'page_left', 'connection_lost'];
+    private const CLIENT_REASONS = ['tab_hidden', 'focus_lost', 'fullscreen_exit', 'page_left', 'connection_lost', 'screenshot'];
 
     public function __construct(public GradingService $grading) {}
 

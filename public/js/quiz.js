@@ -173,6 +173,19 @@
       toast('error', 'Refresh is blocked', 'Refreshing would cancel your exam.');
       return;
     }
+    // Printing (or "save as PDF") is a way to copy the questions out: block it and cancel.
+    if (!submitting && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+      e.preventDefault();
+      cancelExam('screenshot');
+      return;
+    }
+    // PrintScreen, and the Windows snip shortcut (Win/Cmd+Shift+S): blank the clipboard and cancel.
+    if (!submitting && (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey && e.key.toLowerCase() === 's'))) {
+      e.preventDefault();
+      wipeClipboard();
+      cancelExam('screenshot');
+      return;
+    }
     if (!armed || cancelled || blocked || !modal.classList.contains('hidden')) return;
     if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.key === 'ArrowRight') show(current + 1);
@@ -368,6 +381,19 @@
       if (ev === 'paste' && e.target.tagName === 'TEXTAREA') return; // allow typing tools on own answer
       e.preventDefault();
     });
+  });
+
+  // ------------------------------------------------------------ Screenshot / print defence
+  // A page cannot truly block the OS screenshot, so this is best-effort: overwrite whatever a
+  // capture put on the clipboard, so a PrintScreen grab cannot be pasted and used afterwards.
+  function wipeClipboard() {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(' ');
+    } catch (err) { /* clipboard not available; the exam is cancelled regardless */ }
+  }
+  // Most browsers fire PrintScreen only on keyup, not keydown, so catch it here too.
+  document.addEventListener('keyup', function (e) {
+    if (!submitting && e.key === 'PrintScreen') { wipeClipboard(); cancelExam('screenshot'); }
   });
 
   window.addEventListener('beforeunload', function (e) {
