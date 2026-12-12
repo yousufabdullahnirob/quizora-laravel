@@ -70,6 +70,33 @@ php artisan schedule:work       # timers, reminders, server health check
 
 Demo logins (local only, never seeded in production): `teacher@quizora.app` / `teacher123`, `admin@quizora.app` / `admin123`, students `…@quizora.app` / `student123`.
 
+### Turning on the AI helper
+
+Out of the box `QUIZORA_AI_DRIVER=sample`, so the AI helper only returns placeholder
+questions. For real questions, in `.env` set `QUIZORA_AI_DRIVER=gemini` and add your
+`QUIZORA_AI_KEY` (optionally `QUIZORA_AI_KEY_2` and `QUIZORA_GROQ_KEY`), then
+`php artisan config:clear` and restart the server and the queue worker. See
+[Settings](#settings-env) for every key. The helper runs as a queued job, so
+`php artisan queue:work` must be running or suggestions never appear.
+
+### Windows local dev: SSL/CA certificate
+
+On Windows, PHP's bundled `curl` often has no CA bundle, so every outbound HTTPS call
+(Gemini, Groq) fails with `cURL error 60: unable to get local issuer certificate` and
+the AI helper reports "no answer". The keys are fine — PHP just can't verify the
+certificate. Fix it once:
+
+1. Download [`cacert.pem`](https://curl.se/ca/cacert.pem).
+2. In your `php.ini` set both, with the full path:
+   ```ini
+   curl.cainfo = "C:\path\to\cacert.pem"
+   openssl.cafile = "C:\path\to\cacert.pem"
+   ```
+3. Restart `php artisan serve` and `php artisan queue:work`.
+
+Linux/macOS and the production servers already trust the system CA store, so this
+step is Windows-local only.
+
 Before you commit, run:
 
 ```bash
